@@ -1,22 +1,22 @@
 # 📋 Plano do projeto: cacabug-pc (4)
 
-_Gerado em 13/12/2026, 18:45:05 — sem IA, lendo os arquivos._
+_Gerado em 23/12/2026, 10:19:10 — sem IA, lendo os arquivos._
 
 ## 📊 Visão geral
 | Item | Valor |
 |---|---|
-| Arquivos | 199 |
-| Linhas | 17.968 |
-| Telas/páginas | 4 |
-| Rotas do backend | 5 |
-| Chamadas do app | 10 |
+| Arquivos | 247 |
+| Linhas | 19.349 |
+| Telas/páginas | 5 |
+| Rotas do backend | 6 |
+| Chamadas do app | 12 |
 | Tabelas do banco | 0 |
 | Variáveis de ambiente | 14 |
 
-**Linguagens:** JavaScript (160), Markdown (10), Imagem (6), Python (6), Outros (5), HTML (4), JSON (3), CSS (2), YAML (1), Batch (Windows) (1), Shell (1)
+**Linguagens:** JavaScript (172), Imagem (34), Markdown (10), Python (6), Outros (5), HTML (5), JSON (4), Imagem SVG (4), CSS (2), Ícone (2), YAML (1), Batch (Windows) (1), Shell (1)
 
 ## 💡 O que fazer (em ordem)
-1. 🧹 Tirar a Replit de 56 arquivo(s) (🏗️ Preparar → Fazer tudo)
+1. 🧹 Tirar a Replit de 60 arquivo(s) (🏗️ Preparar → Fazer tudo)
 2. 🔌 O app chama 4 endereço(s) que o backend deste projeto NÃO tem — veja "O que falta no backend"
 3. 🔐 Criar um .env.example com: AI_INTEGRATIONS_GEMINI_API_KEY, AI_INTEGRATIONS_GEMINI_BASE_URL, BASE_PATH, DADOS_EM, DATABASE_URL, DATAJUD_KEY, GITHUB_STEP_SUMMARY, LOCALAPPDATA, PONTE_BASE, PONTE_CODIGO, PONTE_PORTA, PORT… (os valores você coloca no servidor, nunca no código)
 
@@ -24,6 +24,7 @@ _Gerado em 13/12/2026, 18:45:05 — sem IA, lendo os arquivos._
 - `app/ferramentas/ai-studio/index.html`
 - `app/ferramentas/meu-chat/index.html`
 - `app/index.html`
+- `index.html`
 
 ## ⌨️ Comandos (package.json)
 | Pasta | Comando | O que roda |
@@ -38,10 +39,12 @@ _Gerado em 13/12/2026, 18:45:05 — sem IA, lendo os arquivos._
 | `app/ferramentas/meu-chat/index.html` | app/ferramentas/meu-chat/index.html |
 | `app/index.html` | app/index.html |
 | `electron/navegador.html` | electron/navegador.html |
+| `index.html` | index.html |
 
 ## 🖥️ Rotas do backend
 | Método | Rota | Arquivo |
 |---|---|---|
+| GET | `/api/x` | app/ferramentas/mapa-rotas.js |
 | GET | `/api/ementas` | app/ferramentas/raiox-projetos.js |
 | POST | `/api/ementas` | app/ferramentas/raiox-projetos.js |
 | POST | `/api/documentos` | app/ferramentas/raiox-projetos.js |
@@ -60,6 +63,8 @@ _Gerado em 13/12/2026, 18:45:05 — sem IA, lendo os arquivos._
 | GET | `/api/ementas/${id}` | app/ferramentas/raiox-projetos.js |
 | POST | `/api/export/docx` | app/ferramentas/raiox-projetos.js |
 | POST | `/api/ai/stream` | app/ferramentas/raiox-projetos.js |
+| GET | `/pc/verificar` | app/ferramentas/um-por-um.js |
+| POST | `/pc/preparar-exe` | app/ferramentas/um-por-um.js |
 | GET | `/api/` | electron/faxina.cjs |
 
 ## 🔌 O que falta no backend
@@ -73,6 +78,7 @@ O app chama estes endereços, mas **nenhuma rota deste projeto responde**. Ou o 
 | GET | `/api/` | electron/faxina.cjs |
 
 ## 💤 Rotas que o app não usa
+- GET `/api/x` — app/ferramentas/mapa-rotas.js
 - GET `/api/ementas` — app/ferramentas/raiox-projetos.js
 - POST `/api/ementas` — app/ferramentas/raiox-projetos.js
 - POST `/api/importar` — app/ferramentas/raiox-projetos.js
@@ -202,6 +208,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 - app/ferramentas/cirurgiao.js
 - app/ferramentas/comparador-versoes.js
 - app/ferramentas/corretor-auto.js
+- app/ferramentas/gerador-relatorio.js
 - app/ferramentas/limpa-projeto.js
 - app/ferramentas/mapeador.js
 - app/ferramentas/meu-chat/js/11-online.js
@@ -231,6 +238,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 - app/ferramentas/raiox.js
 - app/ferramentas/restaurador.js
 - app/ferramentas/tsx-para-html.js
+- app/ferramentas/um-por-um.js
 - app/js/30-projeto.js
 - app/js/46-limpo.js
 - app/js/47-abrir-github.js
@@ -243,7 +251,9 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 - app/js/lib/kits-embutidos.js
 - app/js/lib/plano-core.js
 - app/js/lib/sk-repo.js
+- app/service-worker.js
 - electron/main.cjs
+- service-worker.js
 
 ## 🔁 Roteiro para recriar fora da Replit
 1. Importar o projeto no Mini SK e tocar em 🏗️ Preparar → ✅ Fazer tudo (tira a Replit, cria os arquivos que faltam).
@@ -276,6 +286,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  │  │  ├─ github-projeto.js
 │  │  │  │  ├─ juridico-motor.js
 │  │  │  │  ├─ kits-terminal.js
+│  │  │  │  ├─ md-vivo.js
 │  │  │  │  ├─ modo-juridico.js
 │  │  │  │  ├─ pacotes.js
 │  │  │  │  ├─ partes-juntar.js
@@ -283,6 +294,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  │  │  ├─ pc-extras.js
 │  │  │  │  ├─ ponte-pai.js
 │  │  │  │  ├─ previa-viva.js
+│  │  │  │  ├─ receitas-guardar.js
 │  │  │  │  ├─ receitas-leitor.js
 │  │  │  │  ├─ receitas-prontas.js
 │  │  │  │  ├─ receitas.js
@@ -292,6 +304,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  │  │  ├─ sk-repo.js
 │  │  │  │  ├─ tela-compacta.js
 │  │  │  │  ├─ terminal-chat.js
+│  │  │  │  ├─ terminal-claro.js
 │  │  │  │  ├─ voz-ais.js
 │  │  │  │  ├─ voz-conversa.js
 │  │  │  │  └─ zip-indice.js
@@ -383,6 +396,7 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  ├─ banco-neon.js
 │  │  ├─ caca-sql.js
 │  │  ├─ catalogador.js
+│  │  ├─ cesta-ideias.js
 │  │  ├─ chaves.js
 │  │  ├─ cirurgiao-juridico.js
 │  │  ├─ cirurgiao.js
@@ -395,11 +409,15 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  ├─ dissecador.js
 │  │  ├─ dividir-juntar.js
 │  │  ├─ gerador-eas.js
+│  │  ├─ gerador-relatorio.js
 │  │  ├─ imagem.js
 │  │  ├─ juntador-plus.js
+│  │  ├─ juntar-mds.js
 │  │  ├─ leitor-backup.js
+│  │  ├─ leitor-md.js
 │  │  ├─ leitor.js
 │  │  ├─ limpa-projeto.js
+│  │  ├─ mapa-rotas.js
 │  │  ├─ mapeador.js
 │  │  ├─ markdown.js
 │  │  ├─ monta-projeto.js
@@ -416,14 +434,31 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  ├─ raiox-projetos.js
 │  │  ├─ raiox-zip.js
 │  │  ├─ raiox.js
+│  │  ├─ recorta-monta.js
 │  │  ├─ restaurador.js
 │  │  ├─ scanner-pro.js
 │  │  ├─ sem-chiclete.js
 │  │  ├─ triagem.js
-│  │  └─ tsx-para-html.js
+│  │  ├─ tsx-para-html.js
+│  │  └─ um-por-um.js
 │  ├─ 📁 icons/
+│  │  ├─ apple-touch-icon.png
+│  │  ├─ icon-128.png
+│  │  ├─ icon-144.png
+│  │  ├─ icon-152.png
+│  │  ├─ icon-16.png
+│  │  ├─ icon-180.png
 │  │  ├─ icon-192.png
-│  │  └─ icon-512.png
+│  │  ├─ icon-32.png
+│  │  ├─ icon-384.png
+│  │  ├─ icon-48.png
+│  │  ├─ icon-512.png
+│  │  ├─ icon-72.png
+│  │  ├─ icon-96.png
+│  │  ├─ icon.svg
+│  │  ├─ maskable-192.png
+│  │  ├─ maskable-512.png
+│  │  └─ maskable.svg
 │  ├─ 📁 js/
 │  │  ├─ 📁 lib/
 │  │  │  ├─ chat-eco.js
@@ -455,10 +490,12 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  │  ├─ jszip-LICENSE.md
 │  │  ├─ jszip.min.js
 │  │  └─ pako.min.js
+│  ├─ favicon.ico
 │  ├─ index.html
 │  ├─ LEIA-ME.md
 │  ├─ manifest.json
 │  ├─ README.md
+│  ├─ service-worker.js
 │  └─ sw.js
 ├─ 📁 electron/
 │  ├─ faxina.cjs
@@ -471,7 +508,29 @@ _Só os nomes. Os valores (chaves, senhas) nunca vão no código nem no GitHub._
 │  ├─ saude.cjs
 │  ├─ terminal.cjs
 │  └─ voz.cjs
+├─ 📁 icons/
+│  ├─ apple-touch-icon.png
+│  ├─ icon-128.png
+│  ├─ icon-144.png
+│  ├─ icon-152.png
+│  ├─ icon-16.png
+│  ├─ icon-180.png
+│  ├─ icon-192.png
+│  ├─ icon-32.png
+│  ├─ icon-384.png
+│  ├─ icon-48.png
+│  ├─ icon-512.png
+│  ├─ icon-72.png
+│  ├─ icon-96.png
+│  ├─ icon.svg
+│  ├─ maskable-192.png
+│  ├─ maskable-512.png
+│  └─ maskable.svg
 ├─ .gitignore
+├─ favicon.ico
+├─ index.html
 ├─ LEIA-ME.md
-└─ package.json
+├─ manifest.json
+├─ package.json
+└─ service-worker.js
 ```

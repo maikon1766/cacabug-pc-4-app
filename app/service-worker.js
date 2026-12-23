@@ -1,7 +1,7 @@
-// service-worker.js — gerado pelo Mini SK em 13/12/2026, 18:45:40
+// service-worker.js — gerado pelo Mini SK em 23/12/2026, 10:18:56
 // Não precisa mexer: ele guarda sozinho o que o app usa.
 const PREFIXO = 'sk-caca-bug-';
-const CACHE = PREFIXO + 'mxmdhmcu';
+const CACHE = PREFIXO + 'my05shgh';
 // Lista feita automaticamente (para funcionar sem internet logo após instalar)
 const GUARDAR = [
   "./",
@@ -20,6 +20,7 @@ const GUARDAR = [
   "./ferramentas/ai-studio/js/github-projeto.js",
   "./ferramentas/ai-studio/js/juridico-motor.js",
   "./ferramentas/ai-studio/js/kits-terminal.js",
+  "./ferramentas/ai-studio/js/md-vivo.js",
   "./ferramentas/ai-studio/js/modo-juridico.js",
   "./ferramentas/ai-studio/js/pacotes.js",
   "./ferramentas/ai-studio/js/partes-juntar.js",
@@ -27,6 +28,7 @@ const GUARDAR = [
   "./ferramentas/ai-studio/js/pc-extras.js",
   "./ferramentas/ai-studio/js/ponte-pai.js",
   "./ferramentas/ai-studio/js/previa-viva.js",
+  "./ferramentas/ai-studio/js/receitas-guardar.js",
   "./ferramentas/ai-studio/js/receitas-leitor.js",
   "./ferramentas/ai-studio/js/receitas-prontas.js",
   "./ferramentas/ai-studio/js/receitas.js",
@@ -36,6 +38,7 @@ const GUARDAR = [
   "./ferramentas/ai-studio/js/sk-repo.js",
   "./ferramentas/ai-studio/js/tela-compacta.js",
   "./ferramentas/ai-studio/js/terminal-chat.js",
+  "./ferramentas/ai-studio/js/terminal-claro.js",
   "./ferramentas/ai-studio/js/voz-ais.js",
   "./ferramentas/ai-studio/js/voz-conversa.js",
   "./ferramentas/ai-studio/js/zip-indice.js",
@@ -53,6 +56,7 @@ const GUARDAR = [
   "./ferramentas/banco-neon.js",
   "./ferramentas/caca-sql.js",
   "./ferramentas/catalogador.js",
+  "./ferramentas/cesta-ideias.js",
   "./ferramentas/chaves.js",
   "./ferramentas/cirurgiao-juridico.js",
   "./ferramentas/cirurgiao.js",
@@ -65,11 +69,15 @@ const GUARDAR = [
   "./ferramentas/dissecador.js",
   "./ferramentas/dividir-juntar.js",
   "./ferramentas/gerador-eas.js",
+  "./ferramentas/gerador-relatorio.js",
   "./ferramentas/imagem.js",
   "./ferramentas/juntador-plus.js",
+  "./ferramentas/juntar-mds.js",
   "./ferramentas/leitor-backup.js",
+  "./ferramentas/leitor-md.js",
   "./ferramentas/leitor.js",
   "./ferramentas/limpa-projeto.js",
+  "./ferramentas/mapa-rotas.js",
   "./ferramentas/mapeador.js",
   "./ferramentas/markdown.js",
   "./ferramentas/meu-chat/css/app.css",
@@ -151,11 +159,13 @@ const GUARDAR = [
   "./ferramentas/raiox-projetos.js",
   "./ferramentas/raiox-zip.js",
   "./ferramentas/raiox.js",
+  "./ferramentas/recorta-monta.js",
   "./ferramentas/restaurador.js",
   "./ferramentas/scanner-pro.js",
   "./ferramentas/sem-chiclete.js",
   "./ferramentas/triagem.js",
   "./ferramentas/tsx-para-html.js",
+  "./ferramentas/um-por-um.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-16.png",
   "./icons/icon-32.png",

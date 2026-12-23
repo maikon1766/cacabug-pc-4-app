@@ -40,3 +40,10 @@ destravar-html
 limpa-projeto
 raio-x-pasta
 colecionador-receitas
+mapa-rotas
+um-por-um
+leitor-md
+cesta-ideias
+recorta-monta
+juntar-mds
+gerador-relatorio

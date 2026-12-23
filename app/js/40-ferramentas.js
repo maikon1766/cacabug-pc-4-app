@@ -16,7 +16,8 @@
   let atual = null;
 
   // Entra no começo de cada ferramenta: faz "baixar" passar pelo app
-  const KIT = '<script>(function(){var H;try{H=parent.SK}catch(e){}if(!H||!H.download)return;' +
+  // 2.33: a ferramenta enxerga o terminal e a ponte do programa do PC (Um por Um: 🧰 instalados, 📦 .exe, Monica)
+  const KIT = '<script>try{if(!window.miniskPC&&parent.miniskPC)window.miniskPC=parent.miniskPC}catch(e){}<\/script><script>(function(){var H;try{H=parent.SK}catch(e){}if(!H||!H.download)return;' +
     'function baixar(n,d){var b=(d&&typeof d.size==="number"&&typeof d.slice==="function")?d:new Blob([d]);if(H.ferramentas&&H.ferramentas.baixou)H.ferramentas.baixou(n||"arquivo",b);else H.download(n||"arquivo",b);}' +
     'window.claude=window.claude||{use:function(n){return Promise.resolve(n==="downloads"?{save:function(o){baixar(o.filename,o.data);return Promise.resolve();}}:null);}};' +
     'var G={},C=URL.createObjectURL;URL.createObjectURL=function(o){var u=C.apply(URL,arguments);try{if(o&&typeof o.size==="number")G[u]=o;}catch(e){}return u;};' +
@@ -24,7 +25,10 @@
     'if(G[h]){baixar(n,G[h]);return true;}if(h.indexOf("data:")===0){fetch(h).then(function(r){return r.blob();}).then(function(b){baixar(n,b);});return true;}return false;}' +
     'var K=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(tenta(this))return;return K.apply(this,arguments);};' +
     'document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[download]");if(a&&tenta(a)){e.preventDefault();e.stopPropagation();}},true);' +
-    '})();<\/script>';
+    '})();<\/script>' +
+    // 2.36: ferramenta que não tem __hub recebe o projeto pelo campo de abrir .zip dela mesma
+    '<script>window.addEventListener("load",function(){setTimeout(function(){if(window.__hub)return;function campo(){var l=[].slice.call(document.querySelectorAll("input[type=file]")).filter(function(i){return !i.hasAttribute("webkitdirectory")});return l.filter(function(i){return /zip/i.test(i.accept||"")})[0]||l.filter(function(i){return !i.accept})[0]||null}' +
+    'if(!campo())return;window.__hub={generico:true,abrir:function(f){var i=campo();if(!i)return Promise.reject(new Error("a ferramenta não tem onde abrir .zip"));var d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event("change",{bubbles:true}));i.dispatchEvent(new Event("input",{bubbles:true}));return Promise.resolve(true)}}},400)})<\/script>';
 
   function comKit(html) {
     const i = html.search(/<head[^>]*>/i);
@@ -55,7 +59,7 @@
     const frame = document.createElement('iframe');
     frame.className = 'ferr-frame';
     frame.title = f.nome;
-    frame.setAttribute('allow', 'clipboard-read; clipboard-write; microphone; camera; fullscreen');
+    frame.setAttribute('allow', 'clipboard-read; clipboard-write; microphone; camera; fullscreen; web-share');
     frame.srcdoc = comKit(f.html);
     host.appendChild(frame);
     const reg = { frame, alimentado: null };

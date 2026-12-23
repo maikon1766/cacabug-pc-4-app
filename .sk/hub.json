@@ -21,7 +21,7 @@
       "nome": "Caça-Bug",
       "desc": "",
       "on": true,
-      "icone": "app/icons/icon.svg"
+      "icone": "app/icons/icon-192.png"
     },
     {
       "path": "electron/navegador.html",
@@ -33,6 +33,6 @@
   ],
   "sub": "",
   "logo": "",
-  "tema": "dourado",
+  "tema": "escuro",
   "links": []
 }

@@ -208,3 +208,12 @@
   SK.app = { irPara, textoDiag };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })(window.SK);
+
+/* 2.31: ⌨️ das ferramentas (Leitor MD etc.): o comando vai para o 💻 Terminal do Caça-Bug */
+window.addEventListener('message', async (e) => {
+  const d = e.data || {}; const linha = typeof d.cbTerminal === 'string' ? d.cbTerminal : typeof d.pgTerminal === 'string' ? d.pgTerminal : null; if (linha == null) return;
+  try { SK.app.irPara('terminal'); } catch (x) {}
+  const ok = SK.terminal && SK.terminal.mandarLinha ? await SK.terminal.mandarLinha(linha) : false;
+  SK.toast(ok ? '⌨️ Mandei para o terminal.' : (SK.terminal && SK.terminal.noPC ? '⌨️ O terminal do PC não ligou: toque em 🔌 Ligar.' : '⌨️ No celular o terminal é o Termux (aba 💻 Terminal → 🔌 Ligar). Copiei o comando.'), ok ? 'ok' : 'warn');
+  if (!ok) { try { navigator.clipboard.writeText(linha); } catch (x) {} }
+});

@@ -100,7 +100,7 @@
     el.innerHTML = '<div class="ia-barra" style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none">' +
       Object.keys(CHATS).map((k) => '<button class="btn small' + (k === qual ? ' primary' : '') + '" data-chat="' + k + '">' + CHATS[k].nome + '</button>').join('') +
       '<button class="btn small" data-ia="diag" title="Põe o diagnóstico do projeto na caixa do chat">📎 Diagnóstico</button><button class="btn small" data-ia="plano">📎 Plano</button><button class="btn small" data-ia="rel">📎 Relatório</button><button class="btn small" data-ia="arq">📎 Arquivo</button><button class="btn small" data-ia="fora" title="Abrir o AI Studio sozinho, na tela inteira">↗ Tela própria</button><button class="btn small" data-ia="ajuda">❓</button></div>' +
-      '<iframe id="ia-quadro" class="ia-quadro" title="' + CHATS[qual].nome + '" allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen" style="min-height:0;margin:0"></iframe>';
+      '<iframe id="ia-quadro" class="ia-quadro" title="' + CHATS[qual].nome + '" allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen; web-share" style="min-height:0;margin:0"></iframe>';
     carregarQuadro(el.querySelector('#ia-quadro'));
     el.addEventListener('click', (e) => {
       const c = e.target.closest('[data-chat]'); if (c) return trocarChat(c.dataset.chat);
